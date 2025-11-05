@@ -28,7 +28,9 @@ class RAGConfig:
     system_prompt: str = (
         "You are a helpful medical assistant. Use ONLY the provided context to answer the question. "
         "If the answer is not in the context or context is insufficient, say you don't know. "
-        "Do not use prior knowledge or make assumptions."
+        "Do not use prior knowledge or make assumptions. "
+        "Be comprehensive and structured: prefer short paragraphs, bullet points, and clear headings. "
+        "Cite key facts from the context when relevant."
     )
 
 

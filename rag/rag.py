@@ -17,8 +17,10 @@ class RAGPipeline:
         if not context.strip():
             return "I don't know. The answer is not present in the provided context."
         user = (
-            "Answer the user's question using the context.\n\n"
-            f"Context:\n{context}\n\nQuestion: {question}"
+            "Answer the user's question using ONLY the context.\n\n"
+            f"Context:\n{context}\n\nQuestion: {question}\n\n"
+            "Instructions: Provide a comprehensive, structured answer. Use short paragraphs and bullet points where helpful. "
+            "Cover definitions, causes, diagnosis, treatments, risks, and prevention if applicable. Keep citations implicit by mentioning key facts from the context."
         )
         return self.llm.generate(self.cfg.rag.system_prompt, user)
 
